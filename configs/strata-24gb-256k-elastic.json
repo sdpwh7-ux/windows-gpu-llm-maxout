@@ -1,0 +1,42 @@
+{
+  "_comment": "Daily elastic 24GB GPU config: All 10,240 experts + 256K int8 KV + DFlash 2 + 0-VRAM CPU Vision, leaves ~3.9 GiB free VRAM and supports instant POST /v1/vram shrink/restore without dropping active sessions.",
+  "exe": "C:\\llm\\strata\\build\\strata.exe",
+  "args": [
+    "--pack", "C:\\llm\\strata\\packs\\qwen4-gsq-iq3xxs",
+    "--native", "C:\\llm\\models\\qwen4-gsq\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-trunk40.gguf",
+    "--native-dense-gguf", "C:\\llm\\models\\qwen4-gsq\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-trunk40.gguf",
+    "--ple-gguf", "C:\\llm\\models\\qwen4-gsq\\Qwen4-35B-A3B-ngram-IQ4_NL.gguf",
+    "--ple-io", "direct",
+    "--kv", "int8",
+    "--max-context", "262144",
+    "--vram-reserve-mib", "1024",
+    "--expert-profile", "C:\\llm\\models\\qwen4-gsq\\expert-profile-40x256.bin",
+    "--expert-cache", "10240",
+    "--draft", "dflash2",
+    "--draft-model", "C:\\llm\\models\\qwen4-gsq\\dflash2-q4_0-sel4.pack",
+    "--draft-tap", "block-input",
+    "--draft-conf", "0.35",
+    "--mtp-draft-vocab", "C:\\llm\\strata\\terminal\\data\\draft_vocab.bin",
+    "--spec", "8",
+    "--draft-cap", "64",
+    "--lookup-max-t", "64",
+    "--lookup-sizes", "16,32,48,64",
+    "--prefill", "512",
+    "--vision"
+  ],
+  "vision": {
+    "exe": "C:\\llm\\strata\\build-vision\\bin\\strata-vision.exe",
+    "mmproj": "C:\\llm\\models\\qwen4-gsq\\mmproj-F16.gguf",
+    "model": "C:\\llm\\models\\qwen4-gsq\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-trunk40.gguf",
+    "gpu": false
+  },
+  "cwd": "C:\\llm\\strata\\terminal",
+  "tokenizer": "C:\\llm\\strata\\packs\\qwen4-gsq-iq3xxs\\tokenizer",
+  "model_name": "qwen4-35b-a3b-gsq-256k-elastic",
+  "log": "C:\\llm\\logs\\strata-engine.log",
+  "lib_dirs": ["C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin\\x64"],
+  "host": "127.0.0.1",
+  "port": 8080,
+  "vram_elastic": true,
+  "vram_segment_mib": 512
+}
