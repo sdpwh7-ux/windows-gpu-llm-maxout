@@ -9,6 +9,15 @@
 
 ---
 
+## 🤖 Agent-First One-Click Setup / 直接喂给 AI Agent 自动全套搭建！
+
+Don't want to configure anything by hand? **Clone this repo or paste ONE prompt from [`AGENT_PROMPT.md`](AGENT_PROMPT.md) into Antigravity / Claude Code / Codex / Cursor** — your AI Agent automatically reads [`AGENTS.md`](AGENTS.md), inspects your exact GPU & CPU, offloads desktop/emulator apps to your iGPU, downloads the right model pack, compiles Strata with our Windows fixes, tunes parameters for your VRAM tier (12G/16G/24G/32G), and guides you through the optional GA102 unlock + before/after benchmarks!
+
+👉 **[一键复制给 Agent 的中英文提示词 → `AGENT_PROMPT.md`](AGENT_PROMPT.md)**
+👉 **[模型下载清单与 12G/16G/24G/32G 全参数调优速查表 → `docs/models-and-tuning-guide.md`](docs/models-and-tuning-guide.md)**
+
+---
+
 ## Highlights / 核心成果（单卡 RTX 3090 Ti 24GB 实测）
 
 ![Tensor Core Unlock TFLOPS](assets/01-tflops-unlock.png)
