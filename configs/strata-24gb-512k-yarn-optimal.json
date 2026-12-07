@@ -24,7 +24,10 @@
     "--lookup-max-t", "64",
     "--lookup-sizes", "16,32,48,64",
     "--prefill", "2048",
-    "--vision"
+    "--vision",
+    "--control-vector-scaled", "C:\\llm\\models\\qwen4-gsq\\qwen4-35b-a3b-cvec-nht.gguf:1.0",
+    "--cvec-mode", "project",
+    "--control-vector-layer-range", "1", "39"
   ],
   "vision": {
     "exe": "C:\\llm\\strata\\build-vision\\bin\\strata-vision.exe",

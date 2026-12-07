@@ -9,10 +9,23 @@
 [![OS: Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#)
 [![CUDA: RTX 30/40/50](https://img.shields.io/badge/NVIDIA-RTX%2030%20%2F%2040%20%2F%2050-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#)
 [![Agent Ready](https://img.shields.io/badge/Agent--Ready-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-a855f7?style=for-the-badge)](AGENT_PROMPT.md)
+[![Model Pack](https://img.shields.io/badge/Model-Qwen4--35B--A3B%20GSQ--RCO%20Uncensored-ff4a1c?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)
 
-[🤖 一键喂给 AI Agent 自动搭建](#-agent-first-one-click-setup--直接喂给-ai-agent-全自动搭建) · [📊 实测图表](#-highlights--单卡-rtx-3090-ti-24gb-满血实测) · [🚀 3 分钟手动套用](#-quick-start--3-分钟快速套用) · [📘 模型与全参数调优](docs/models-and-tuning-guide.md) · [🔧 Windows 编译避坑](docs/windows-strata-build-guide.md) · [🔓 GA102 解禁笔记](docs/rtx3090-tensor-core-unlock-notes.md)
+[🤖 一键喂给 AI Agent 自动搭建](#-agent-first-one-click-setup--直接喂给-ai-agent-全自动搭建) · [🧬 核心模型与无审查魔改](#-model-spotlight--核心模型与无审查魔改包) · [📊 实测图表](#-highlights--单卡-rtx-3090-ti-24gb-满血实测) · [🚀 3 分钟手动套用](#-quick-start--3-分钟快速套用) · [📘 模型与全参数调优](docs/models-and-tuning-guide.md) · [🔧 Windows 编译避坑](docs/windows-strata-build-guide.md) · [🔓 GA102 解禁笔记](docs/rtx3090-tensor-core-unlock-notes.md)
 
 </div>
+
+---
+
+## 🧬 Model Spotlight / 核心模型与无审查魔改包
+
+本方案主力实测模型为目前单卡 24GB 综合精度与速度双第一的 **Qwen4-35B-A3B 无审查高精魔改版**：
+
+| 资源 | 链接 | 核心亮点 |
+|---|---|---|
+| **🔥 主力无审查魔改模型包** | **[alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)** | **14.03 GB** `GSQ-RCO-IQ3_XXS` 量化，实测困惑度 **`PPL 8.369` 反杀 23 GB `UD-Q4_K_XL`**；内置 `qwen4-35b-a3b-cvec-nht.gguf`（1~39 层正交投影无损去审查向量，不降智）+ DFlash 2 + `mmproj-F16` 视觉 |
+| **📦 备选无审查包（Unsloth 底）** | **[alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF)** | `19.00 GB` `UD-IQ4_XS` / `UD-Q4_K_XL` 方案，适合追求更高原位宽的用户 |
+| **⚡ 推理引擎（sm_86 魔改分支）** | **[alesha-pro/Strata](https://github.com/alesha-pro/Strata)**（基于 [Niko1221/Strata](https://github.com/Niko1221/Strata)） | 原生 `sm_86` 22 项加速开关、全 10,240 专家常驻、DFlash 2 8-token 并行验证、512K YaRN 与 0 显存 CPU 视觉 |
 
 ---
 

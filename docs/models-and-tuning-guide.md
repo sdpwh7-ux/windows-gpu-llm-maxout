@@ -6,10 +6,28 @@ This guide covers the exact model artifacts used in our benchmarks and how to tu
 
 ## 1. Recommended Model Pack (`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`)
 
-- **Hugging Face Repo**: [`alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF`](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)
-- **Why this pack?**
+- **Primary Uncensored Pack (Best Overall)**: [`alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF`](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF)
+- **Alternative Uncensored Pack (Unsloth `UD-IQ4_XS` / `UD-Q4_K_XL`)**: [`alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF`](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF)
+- **Inference Engine (`sm_86` optimized fork)**: [`alesha-pro/Strata`](https://github.com/alesha-pro/Strata)
+- **Why `GSQ-RCO-Uncensored`?**
   - Compact `~14.03 GB` trunk (10,240 MoE experts across 40 layers = `11.28 GiB` in VRAM) with lower perplexity (`PPL 8.369`) than standard `23 GB` `UD-Q4_K_XL` quantizations.
+  - Uncensoring uses runtime orthogonal projection (`qwen4-35b-a3b-cvec-nht.gguf`, `--cvec-mode project`, layers 1–39) — **removes refusals without degrading coding/math intelligence**.
   - Fits **100% of all 10,240 experts + full 256K–512K `int8` KV + DFlash 2 drafter** simultaneously inside a single **24GB** GPU!
+
+### One-Command Download (`hf` CLI)
+```bash
+# Optional for Mainland China high-speed direct mirror:
+# set HF_ENDPOINT=https://hf-mirror.com
+hf download alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF \
+  Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf \
+  ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf \
+  mmproj-F16.gguf \
+  qwen4-35b-a3b-cvec-nht.gguf \
+  dflash2-q4_0-sel4.pack \
+  expert-profile-40x256.bin \
+  --include "configs/*" \
+  --local-dir qwen4-gsq
+```
 
 ### Required Files
 | File | Approx Size | Purpose |
