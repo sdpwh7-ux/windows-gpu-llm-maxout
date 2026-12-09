@@ -68,7 +68,7 @@ flowchart LR
     D --> E["alesha-pro/Strata Native CUDA<br/>10,240/10,240 Experts Resident<br/>512K YaRN int8 KV + DFlash 2"]
     F["Multimodal Images"] -->|"0 MiB VRAM"| G["Native AVX2 / AVX-512 CPU<br/>strata-vision.exe (0.82s)"]
     G --> E
-    E --> H["OpenAI & Anthropic API<br/>~320–345 tok/s* Decode · ~5,200–5,600* Prefill"]
+    E --> H["OpenAI & Anthropic API<br/>349.6 tok/s Decode · 5,804 tok/s Prefill (Measured)"]
 ```
 
 ---
@@ -101,10 +101,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\verify_gpu_offload.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\offload_desktop_to_igpu.ps1 -Undo
 ```
 
-**Real measured VRAM reclaimed on Windows 11:**
+**Real measured VRAM reclaimed & zero-click headless boost on Windows 11:**
 - Remote Desktop (`GameViewer`): **`7.1 GB` → `0 MB`** on NVIDIA GPU
 - Android Emulator hypervisor (`MuMuVMMHeadless.exe`): **`518.8 MiB` → `28.9 MiB`** (`-94%`, rendering moved to iGPU; set emulator renderer to DirectX!)
-- RTX 3090 Ti idle clean VRAM: **`22.09 GiB` FREE** out of `24 GiB`
+- **Pro Trick (Zero-Click Headless Compute Mode)**: Keep your **DisplayPort** monitor on your NVIDIA GPU and plug a **$3 HDMI dummy plug** into your motherboard's Intel/AMD iGPU port. Simply pressing your DP monitor's power button disconnects NVIDIA display output (`display_active: Disabled`), automatically hands desktop & remote control to your iGPU, drops NVIDIA idle GPU usage **`39% → 1%`**, frees another **`+653 MiB`** VRAM, and boosts 512K inference straight to **`349.6 tok/s` Decode & `5,803.8 tok/s` Prefill**! Turn the DP monitor back on to seamlessly resume normal desktop use.
 
 ### 2. Benchmark Your GPU & Local LLM (Before / After)
 
@@ -131,8 +131,9 @@ python .\scripts\bench_llm_server.py http://127.0.0.1:8080 baseline --include-21
 | Upstream `Strata + Q4_K_M + MTP` | 256K–512K | `224 – 248` | `4,316` (16K) | Measured |
 | `alesha-pro/Strata (sm_86) + GSQ + DFlash 2` (Pre-Unlock) | 256K `int8` | `284.5 – 312.4` | `3,023` (5.5K, `pf=512`) | Measured |
 | **Unlocked (131 TFLOPS) + Low GPU Load (12%)** | 256K `int8` | **`338.3`** | `3,605` (5.5K, `pf=512`) | Measured |
-| **Unlocked + `512K YaRN + prefill 2048` (39% bg load)** | **512K YaRN** | `267.5` | **`4,850`** (21K in 4.36s) | Measured (`48.5°C`) |
-| **Unlocked + `512K YaRN + prefill 2048` (Idle Projected\*)** | **512K YaRN** | **`~320 – 345`** | **`~5,200 – 5,600`** | \*Idle projection |
+| **Unlocked + `512K YaRN + prefill 2048` (Monitor ON, 39% bg load)** | **512K YaRN** | `267.5` | `4,850` (21K in 4.36s) | Measured (`48.5°C`) |
+| **Unlocked + `512K YaRN + prefill 2048` (Monitor OFF → iGPU Dummy Plug, 1% idle)** | **512K YaRN** | **`338.4` (Code) / `349.6` (Math)** | **`5,803.8`** (5.5K in 0.95s) | **100% Measured** (`54.7°C`) |
+| **Unlocked + `512K YaRN` Real 201K Context Agent Session** | **512K YaRN** | **`141.2`** (at 201K!) | **`3,713.4`** (201,671 tok in 54.3s) | **100% Measured** |
 | **CPU AVX-512 Vision (`strata-vision`)** | Multimodal | **0.82 s end-to-end** | **0 MiB VRAM** | Measured |
 
 ---

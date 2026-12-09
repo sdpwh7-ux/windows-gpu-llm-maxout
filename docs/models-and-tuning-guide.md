@@ -74,9 +74,9 @@ Follow `alesha-pro/Strata`'s pack tooling (`terminal/tools/pack_qwen4.py` or `se
    - Chunks `>= 1024` unlock Strata's **39/40 full fused prefill kernels**, nearly doubling long-context Prefill throughput (`2,515 → 4,808 tok/s` under identical background load, and `4,850 tok/s` on 21K prompts!).
 3. **Always pair `--max-context 524288` with `--rope-scaling yarn --rope-scale 2`**:
    - Without YaRN scaling, positions beyond Qwen4's native `262,144` training length rotate to unseen angles and degrade coherence.
-4. **Watch out for Windows WDDM background 3D contention (Route B)**:
+4. **Eliminate Windows WDDM background 3D contention with a $3 HDMI Dummy Plug (Zero-Click!)**:
    - Even when Chrome / Electron / Android emulators render on your iGPU, active 60fps videos/animations still trigger DWM cross-adapter Present on the display-owning NVIDIA GPU, cutting decode throughput by ~15–22% (`338 → 267 tok/s`).
-   - Minimize animated browser tabs / emulators during heavy LLM runs to get full idle-level speed (`~320–345 tok/s` Decode, `~5,200–5,600 tok/s` Prefill).
+   - **Zero-Click Fix**: Keep your **DisplayPort** monitor on your NVIDIA GPU and plug an **HDMI dummy plug** into your motherboard's Intel/AMD iGPU port. When you press your DP monitor's power button, Windows automatically disconnects NVIDIA display output (`display_active: Disabled`) and hands desktop + remote control to the iGPU (`1%` NVIDIA idle!). Measured result on 512K YaRN + `prefill 2048`: **`338.4` (Code) / `349.6 tok/s` (Math) Decode** and **`5,803.8 tok/s` Prefill** (5.5K prompt in **0.95s**)!
 5. **Recommended Environment Variables (Single-GPU Ampere `sm_86`)**:
    ```cmd
    set STRATA_ARENA_RAM_WAIT_S=0
